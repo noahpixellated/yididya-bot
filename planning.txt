@@ -81,3 +81,6 @@ How it works:
 - Nah admin needs some type of html-y thing orrr we can work around that lemme see
 
 But we can add a user query (since shit is stored now). Will allow students to check on the schedule of today until the end of the week
+
+
+So what should I write this bot on? Python? and deal with PTB again?

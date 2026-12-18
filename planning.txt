@@ -1,0 +1,83 @@
+So what do I want?
+
+Yididya bot, replacing most common silly questions of the gc with a private chat and sending out some announcements privately.
+
+
+What are the common questions:
+- Classes:
+  - Schedule for xxx day
+  - If a class is canceled or rescheduled
+  - Is the teacher in? Does he let people in? Is he taking attendance?
+  - 
+- Schoolwork:
+  - Given assignments and their deadlines
+  - Details of assignments
+  - 
+- Announcements:
+  - Exam taking and release dates and details
+  - Special events
+  
+  
+There will be 2 sides to this, an admin or two, and a normie. How are their interfaces going to look like?
+For V1, We'll keep it simple. no frontend if possible. Only using Telegram's native menus and buttons. 
+Ok in that case, how's it going to be queried? 
+Before queries, lets have the stuff it sends by itself:
+- Schedule for the next day: a time table - every day
+- A change in schedule: cancellation and rescheduling. 
+- A class status, three yes/no questions: Is the teacher in? Does he let people in? Is he taking attendance?
+- Details of an assignment when it is given and a reminder before it's deadline
+
+Some special features:
+- reminds people to use the bot whenever they ask these questions that must not be asked
+
+In this case of the v 1.0 bot, there is no storage needed (since the bot spits out whatever's given to it by the admin) and takes no commands from the user
+
+How will these outputs look like?
+1. A schedule
+  
+  Default schedule for tomorrow, Dec 19, 2026
+  
+  Time(LT)		Course
+  03:00 - 06:00		Critical thinking
+  7:30 - 9:30		Math
+  
+  - this would be hardcoded for the moment, with a dictionary for each row, different variables for each day, then the bot makes this and spits it automatically every  day at a set time. 
+  
+2. A change in schedule
+
+  Change of schedule: Critical Thinking has been rescheduled to 9:40 - 10:40 LT
+  
+  Resulting schedule:
+  
+  Time(LT)		Course
+  7:30 - 9:30		Math
+  9:40 - 10:40		Critical thinking
+  
+  
+  Change of schedule: Math has been canceled
+  
+  Resulting schedule:
+  
+  Time(LT)		Course
+  9:40 - 10:40		Critical thinking
+  
+  - admin goes through /change-schedule , chooses the date then either a cancellation or a reschedule. If cancellation, admin will be asked to choose or cancel. if it's a change in schedule, admin will choose then choose the new date and type out the new time in LT
+  
+3. Teacher's status
+  
+  /// When a teacher goes in, the rep can tell the bot who would then spit out the following
+  
+  Logic has entered the class. He (normally) lets people in and takes attendance.
+  
+  /// During an update
+  
+  Logic has stopped allowing people in, please don't bother
+  
+  this feature will be scrapped. we'll focus on the schedule
+  
+  
+How it works: 
+- Authenticate an admin
+- Nah admin needs some type of html-y thing orrr we can work around that lemme see
+
+But we can add a user query (since shit is stored now). Will allow students to check on the schedule of today until the end of the week
